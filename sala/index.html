@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Convite para jogar Virada Financeira</title>
+<meta property="og:title" content="Vem jogar Virada Financeira!">
+<meta property="og:description" content="Toque para entrar na sala do seu amigo.">
+<link rel="icon" href="icone.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:20px;font-family:Nunito,"Segoe UI",Roboto,Arial,sans-serif;color:#4a2c12;background:linear-gradient(#1d3f7a,#12264d)}
+main{width:100%;max-width:420px;text-align:center}
+.logo{width:82%;max-width:320px;height:auto;margin-bottom:12px}
+.quadro{background:#fff6e0;border:4px solid #d9a441;border-radius:26px;padding:22px 20px;box-shadow:0 10px 30px #0006}
+h1{font-size:25px;line-height:1.2;margin:0 0 14px}
+.codigo{background:#fff;border:3px dashed #d9a441;border-radius:16px;padding:10px;margin-bottom:16px}
+.codigo small{display:block;font-size:15px;font-weight:700}
+.codigo b{font-size:36px;letter-spacing:5px;user-select:all;overflow-wrap:anywhere}
+a.botao{display:block;margin-top:12px;padding:16px 10px;border-radius:18px;color:#fff;font-size:20px;font-weight:800;text-decoration:none}
+.verde{background:#1f7f38;box-shadow:0 5px 0 #125523}
+.azul{background:#2467b8;box-shadow:0 5px 0 #17457d}
+p{font-size:16px;line-height:1.4;margin:18px 0 0}
+.leve{font-size:14px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<img class="logo" src="logo.png" alt="Virada Financeira">
+<div class="quadro">
+<h1>🎲 Você foi chamado para uma partida!</h1>
+<div class="codigo" id="caixa" hidden><small>Código da sala</small><b id="codigo"></b></div>
+<a class="botao verde" id="abrir" hidden>▶ ENTRAR NA SALA</a>
+<a class="botao azul" href="https://play.google.com/store/apps/details?id=com.virada3destudio.viradafinanceira">⬇ BAIXAR NA PLAY STORE</a>
+<p id="ajuda">Peça o código da sala para quem chamou você.</p>
+<p class="leve">🛡️ Para jogar pela internet, um adulto precisa liberar no jogo. Entre só em salas de quem você conhece.</p>
+</div>
+</main>
+<script>
+// O código vem no endereço (?c=...). Nada é guardado nem enviado.
+var c = (new URLSearchParams(location.search).get('c') || '').toUpperCase();
+if (/^[A-Z0-9]{6,12}$/.test(c)) {
+  document.getElementById('codigo').textContent = c;
+  document.getElementById('caixa').hidden = false;
+  var android = /Android/i.test(navigator.userAgent), abrir = document.getElementById('abrir');
+  abrir.href = 'intent://sala?c=' + c + '#Intent;scheme=viradafinanceira;package=com.virada3destudio.viradafinanceira;end';
+  abrir.hidden = !android;
+  document.getElementById('ajuda').innerHTML = android
+    ? '<b>Ainda não tem o jogo?</b> Baixe, volte aqui e toque em ENTRAR NA SALA.'
+    : 'O jogo é para celular Android. Abra este convite no seu celular.';
+}
+</script>
+</body>
+</html>
